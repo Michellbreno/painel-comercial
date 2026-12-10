@@ -1,7 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PortoEx · Painéis Dezembro 2026</title>
-<style>body{margin:0;background:#0d1117;color:#e6edf3;font-family:'Segoe UI',system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
-.box{max-width:560px;padding:32px;text-align:center}h1{font-size:22px;margin:0 0 6px}p{color:#8b949e;margin:0 0 28px;font-size:14px}
-a{display:block;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;margin:12px 0;color:#58a6ff;text-decoration:none;font-weight:600}a:hover{border-color:#58a6ff}</style></head>
-<body><div class="box"><h1>PortoEx Logística · Dezembro 2026</h1><p>Dados acumulados de 01/12 a 09/12/2026</p>
-<a href="painel-meta.html">Painel de Metas Comerciais</a><a href="gerot.html">GEROT · Resultados Operacionais</a></div></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PortoEx · Painéis Comerciais</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#58a6ff;--orange:#f0883e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+  .bar{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .brand{font-weight:700;font-size:15px;white-space:nowrap}.brand span{color:var(--blue)}
+  .group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-right:2px}
+  button{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  button:hover:not(:disabled){border-color:var(--blue)}
+  button.on{background:var(--blue);border-color:var(--blue);color:#0d1117}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  iframe{flex:1;width:100%;border:0;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">PortoEx <span>Logística</span></div>
+  <div class="group"><span class="label">Mês</span><span id="meses" class="group"></span></div>
+  <div class="group"><span class="label">Painel</span><span id="tipos" class="group"></span></div>
+</div>
+<iframe id="vista" title="Painel selecionado"></iframe>
+<script>
+// Para incluir um novo mês, adicione uma linha aqui (gerot: null se não houver GEROT).
+const MESES = [
+  { id:'2026-10', label:'Out/26', painel:'painel-meta-2026-10.html', gerot:null },
+  { id:'2026-11', label:'Nov/26', painel:'painel-meta-2026-11.html', gerot:'gerot-2026-11.html' },
+  { id:'2026-12', label:'Dez/26', painel:'painel-meta-2026-12.html', gerot:'gerot-2026-12.html' },
+];
+const TIPOS = [ {id:'painel', label:'Painel de Metas'}, {id:'gerot', label:'GEROT'} ];
+let mes = MESES[MESES.length-1].id, tipo = 'painel';
+const h = location.hash.replace('#','').split('/');
+if (MESES.some(m=>m.id===h[0])) mes = h[0];
+if (TIPOS.some(t=>t.id===h[1])) tipo = h[1];
+
+function render(){
+  const m = MESES.find(x=>x.id===mes);
+  if (!m[tipo]) tipo = 'painel';
+  document.getElementById('meses').innerHTML = '';
+  MESES.forEach(x=>{ const b=document.createElement('button'); b.textContent=x.label; if(x.id===mes) b.className='on'; b.onclick=()=>{mes=x.id;render();}; document.getElementById('meses').appendChild(b); });
+  document.getElementById('tipos').innerHTML = '';
+  TIPOS.forEach(t=>{ const b=document.createElement('button'); b.textContent=t.label; if(t.id===tipo) b.className='on'; if(!m[t.id]){b.disabled=true;b.title='Não disponível neste mês';} b.onclick=()=>{tipo=t.id;render();}; document.getElementById('tipos').appendChild(b); });
+  document.getElementById('vista').src = m[tipo];
+  history.replaceState(null,'','#'+mes+'/'+tipo);
+  document.title = 'PortoEx · '+m.label+' · '+TIPOS.find(t=>t.id===tipo).label;
+}
+render();
+</script>
+</body>
+</html>

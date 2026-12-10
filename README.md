@@ -1,9 +1,9 @@
-# PortoEx · Painéis Dezembro 2026
+# PortoEx · Painéis Comerciais
 
-Painel de Metas e GEROT (HTML estático), dados de 01/12 a 09/12/2026.
+Seletor de mês e de painel (Painel de Metas / GEROT) em `index.html`.
 
-- `index.html`: página inicial
-- `painel-meta.html`: Painel de Metas Comerciais
-- `gerot.html`: GEROT
+Arquivos mensais: `painel-meta-AAAA-MM.html` e `gerot-AAAA-MM.html`. Para incluir um novo mês, suba os arquivos e adicione uma linha em `MESES` no `index.html`.
 
-Contém faturamento e clientes: manter o repositório privado.
+Os arquivos `painel-meta.html` e `gerot.html` apenas redirecionam para o mês mais recente (mantêm links antigos).
+
+Contém faturamento e clientes.
